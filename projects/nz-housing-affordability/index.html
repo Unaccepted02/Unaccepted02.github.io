@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="基于 Stats NZ 人口普查数据，比较新西兰及主要城市的租金和家庭收入。"><title>nz-housing-affordability · 作品集</title><style>:root{color-scheme:light;--ink:#19241d;--muted:#4e5e53;--accent:#145637;--line:#d6ded3;--paper:#f7f8f3;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,Microsoft YaHei,sans-serif}*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.23em}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.shell{width:min(100% - 3rem,68rem);margin-inline:auto}.header,.footer,.section-head,.card-top{justify-content:space-between;align-items:center;gap:1rem;display:flex}.header{border-bottom:1px solid var(--line);min-height:4.5rem}.brand,nav a{color:var(--ink);text-decoration:none}.brand{font-weight:750}.brand span{color:var(--accent)}nav{gap:clamp(.7rem,3vw,2rem);display:flex}.skip{background:#fff;padding:1rem;position:absolute;top:-6rem}.skip:focus{top:.5rem}.hero{justify-content:space-between;align-items:center;gap:2rem;padding:clamp(4rem,10vw,8rem) 0;display:flex}.eyebrow,.card-top{color:var(--accent);font-size:.88rem;font-weight:650}h1,h2,h3,p{margin:0}h1{letter-spacing:-.055em;overflow-wrap:anywhere;font-size:clamp(2.55rem,8vw,6rem);line-height:1.05}h1 span{color:var(--accent)}h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.25}.intro{color:var(--muted);max-width:62ch;margin-top:1.1rem;font-size:1.12rem}.avatar{border-radius:50%;width:clamp(4rem,15vw,9rem);height:auto}.actions{flex-wrap:wrap;align-items:center;gap:1.25rem;margin-top:1.75rem;display:flex}.button{background:var(--accent);color:#fff;border-radius:.35rem;padding:.65rem 1rem;text-decoration:none}.button:hover{background:#103e29}.section{border-top:1px solid var(--line);padding:2rem 0 3rem}.section>p,.section-head{margin-bottom:1rem}.section>h2+p{margin-top:.75rem}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;display:grid}.card{border:1px solid var(--line);min-height:11rem;color:var(--ink);overflow-wrap:anywhere;background:#edf2e9;border-radius:.6rem;padding:1.3rem;text-decoration:none}.card:hover{border-color:var(--accent);background:#e4eee3}.card h3{margin:1.25rem 0 .4rem;font-size:1.25rem}.card p,.footer{color:var(--muted)}.section>.published-app{margin:1rem 0 0}.info{grid-template-columns:2fr 1fr;gap:2rem;display:grid}.tags{flex-wrap:wrap;gap:.45rem;padding:0;list-style:none;display:flex}.tags li{border:1px solid var(--line);border-radius:2rem;padding:.16rem .6rem;font-size:.85rem}.footer{border-top:1px solid var(--line);padding-block:1.4rem;font-size:.9rem}.project-header{padding:3rem 0}.project-header h1{margin-top:1.5rem;font-size:clamp(2.2rem,6vw,4.5rem)}.readme{overflow-wrap:anywhere;max-width:75ch;margin-top:1.5rem}.readme>*+*{margin-top:1rem}.readme img{max-width:100%;height:auto}.readme pre,.readme table{display:block;overflow:auto}.readme pre{background:#e8eee5;border-radius:.4rem;padding:1rem}.readme td,.readme th{border:1px solid var(--line);padding:.4rem .65rem}@media (width<=690px){.grid,.info{grid-template-columns:1fr}.info{gap:0}.hero{align-items:flex-start;gap:1rem}.shell{width:calc(100% - 2rem)}.header{flex-wrap:wrap;padding-block:.8rem}}
+</style></head><body><a class="skip" href="#main">跳到正文</a><header class="shell header"><a class="brand" href="/"><span aria-hidden="true">◈</span> River</a><nav aria-label="主导航"><a href="/#work">作品</a><a href="/#about">关于</a><a href="/#contact">联系</a></nav></header><main id="main" class="shell"><article><header class="project-header"><a href="/#work">← 返回作品</a><h1>nz-housing-affordability</h1><p class="intro">基于 Stats NZ 人口普查数据，比较新西兰及主要城市的租金和家庭收入。</p><ul class="tags"><li>Python</li></ul><div class="actions"><a class="button" href="https://github.com/Unaccepted02/nz-housing-affordability">查看源码 ↗</a></div></header><section class="section"><h2>项目文档</h2><div class="readme"><h1>New Zealand rental affordability</h1>
+<p>A reproducible census benchmark for housing analysts. Compare what renting households paid with what households across all tenures earned, using Stats NZ data for New Zealand in 2013, 2018 and 2023 and for Auckland and Wellington in 2023.</p>
+<p><a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/powerbi/NZ%20Rental%20Affordability.pbix">Download the Power BI report (.pbix)</a> · <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/powerbi/NZ%20Rental%20Affordability.pbip">Open the editable project (.pbip)</a> · <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/powerbi/QA.md">Desktop QA and acceptance evidence</a></p>
+<p><img src="https://raw.githubusercontent.com/Unaccepted02/nz-housing-affordability/main/docs/powerbi-rentals.png" alt="Power BI rental affordability report with the national trend, a 2023 comparison and all five census observations" loading="lazy" /></p>
+<p><em>Power BI Desktop · Rental affordability.</em> Select the <strong>Auckland</strong> bar in the report to see how NZ$540 in median weekly rent and NZ$116,800 in median annual household income produce a 24.0% benchmark. Clear the selection to restore all five observations.</p>
+<h2>Findings</h2>
+<ul>
+<li><strong>The national benchmark rose from 22.8% in 2013 to 24.1% in 2023.</strong> Between 2018 and 2023, median weekly rent rose 32.4% and median annual household income rose 28.1%. The benchmark increased by 0.77 percentage points.</li>
+<li><strong>Auckland and Wellington both had higher median rents than the national figure in 2023.</strong> Auckland's benchmark was 24.0% at NZ$540 per week, and Wellington's was 22.7% at NZ$500. Their higher household income medians help explain why their ratios were similar to or below the national 24.1%.</li>
+</ul>
+<p>Use the benchmark to decide where to investigate renter affordability. To target support, measure rent and disposable income for the same renter households and examine how burden varies by income group. <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/POLICY-BRIEF.md">Policy brief</a> · <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/docs/business-recommendations.md">Business recommendations</a> · <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/docs/interview-guide.md">Interview walkthrough</a></p>
+<h2>Explore the report</h2>
+<p>Open the PBIX in Power BI Desktop. Select a census year or geography, then click a point or bar to cross-filter the comparison and detail views. Clear selections to restore all five observations. The model embeds the published aggregates and can refresh without a file path or credentials. The editable PBIP and its companion folders are also available. <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/powerbi/README.md">Report guide</a> · <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/results/preview.svg">Static preview</a></p>
+<h2>Reproduce the analysis</h2>
+<p>Use Python 3.11+ with SQLite 3.37+ and base R 4.4. From the repository root, build the results from local inputs.</p>
+<ol>
+<li>Create <code>rent.json</code> and <code>income.json</code> in a local directory outside the repository. Each file contains a JSON array of records with <code>geo</code>, <code>year</code> and <code>nzd</code>. Use the values below, with weekly rent in the rent file and annual household income in the income file.</li>
+<li>Run the commands below, replacing <code>local-input</code> with your local input directory. On Windows, use the full <code>Rscript.exe</code> path if it is outside your PATH.</li>
+</ol>
+<pre><code class="language-sh">python build.py /path/to/local-input results
+Rscript analyse.R results
+python -B -m unittest discover -s tests
+python powerbi/sync_snapshot.py --check
+</code></pre>
+<p>SQLite enforces unique geography-year keys and positive values. The Python build rejects unmatched keys and exports <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/results/affordability.csv">CSV</a> and <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/results/affordability.json">JSON</a>. R independently checks the ratio, computes <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/results/changes.csv">changes in percentage points</a> and draws the static preview. Tests use synthetic records. The report and results use published aggregates. Rebuild the embedded Power BI snapshot after source updates. <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/powerbi/README.md#update-the-embedded-data">Snapshot update instructions</a></p>
+<table>
+<thead>
+<tr>
+<th>Geography key</th>
+<th>Census year</th>
+<th>Weekly rent (NZ$)</th>
+<th>Annual household income (NZ$)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NZ</td>
+<td>2013</td>
+<td>280</td>
+<td>63,800</td>
+</tr>
+<tr>
+<td>NZ</td>
+<td>2018</td>
+<td>340</td>
+<td>75,700</td>
+</tr>
+<tr>
+<td>NZ</td>
+<td>2023</td>
+<td>450</td>
+<td>97,000</td>
+</tr>
+<tr>
+<td>Auckland</td>
+<td>2023</td>
+<td>540</td>
+<td>116,800</td>
+</tr>
+<tr>
+<td>Wellington</td>
+<td>2023</td>
+<td>500</td>
+<td>114,500</td>
+</tr>
+</tbody></table>
+<h2>Sources and indicator definitions</h2>
+<p>The inputs are published Stats NZ census medians. Stats NZ content is generally available under CC BY 4.0. Attribute Stats NZ and identify the derived calculations when reusing these results. <a href="https://www.stats.govt.nz/information-releases/2023-census-population-dwelling-and-housing-highlights/">Census housing release</a> · <a href="https://www.stats.govt.nz/information-releases/2023-census-household-family-and-extended-family-highlights/">Census household release</a> · <a href="https://www.stats.govt.nz/copyright/">Stats NZ copyright</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>geo</code></td>
+<td>Geography key shared by both inputs. <code>NZ</code> uses the published national medians.</td>
+</tr>
+<tr>
+<td><code>year</code></td>
+<td>Census year shared by both inputs</td>
+</tr>
+<tr>
+<td><code>weekly_rent_nzd</code></td>
+<td>Median weekly rent for renting households, nominal NZD</td>
+</tr>
+<tr>
+<td><code>annual_income_nzd</code></td>
+<td>Median annual total household income across tenures, nominal NZD</td>
+</tr>
+<tr>
+<td><code>rent_income_ratio</code></td>
+<td>Median weekly rent × 52 ÷ median annual household income</td>
+</tr>
+<tr>
+<td><code>change_pp</code></td>
+<td>Change from the prior available observation in the same geography, in percentage points</td>
+</tr>
+<tr>
+<td><code>prior_year</code></td>
+<td>Census year used for the preceding comparison</td>
+</tr>
+</tbody></table>
+<p>Rent describes rents around the census. Income covers the 12 months ending 31 March of the census year. The ratio compares two published medians from different populations. It cannot estimate actual renter burden, causal effects or current market conditions. Regional coverage is limited to Auckland and Wellington in 2023. To extend coverage, match census years and boundaries, preserve missing observations, and use the separately published national value.</p>
+<h2>Rebuild the web preview</h2>
+<p>The <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/docs/dashboard.html">web dashboard</a> and its <a href="https://github.com/Unaccepted02/nz-housing-affordability/blob/main/docs/dashboard.png">static preview</a> use the same published aggregates. The report images above come directly from Power BI Desktop via PDF export.</p>
+<p>Run <code>python docs/build_dashboard.py</code> from the repository root with Python 3.10 or later. The script reads the published CSV files and writes a self-contained HTML dashboard. Open <code>docs/dashboard.html</code> locally at 1280 × 700 and capture the viewport as <code>docs/dashboard.png</code> after updating the data. Review the date range and annotations when extending the snapshot.</p>
+</div></section></article></main><footer class="shell footer"><span>© 2026 River</span><a href="https://github.com/Unaccepted02">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,27 @@
+---
+import { github, name, route } from './data.mjs'
+import './style.css'
+const { title = name + ' · 作品集', description = 'GitHub 项目与个人介绍' } = Astro.props
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell header">
+    <a class="brand" href={route()}><span aria-hidden="true">◈</span> {name}</a>
+    <nav aria-label="主导航">
+      <a href={route('#work')}>作品</a>
+      <a href={route('#about')}>关于</a>
+      <a href={route('#contact')}>联系</a>
+    </nav>
+  </header>
+  <main id="main" class="shell"><slot /></main>
+  <footer class="shell footer"><span>© {new Date().getFullYear()} {name}</span><a href={github}>GitHub ↗</a></footer>
+</body>
+</html>

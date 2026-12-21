@@ -1,0 +1,17 @@
+{
+  "name": "unaccepted02-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "sync": "node scripts/sync.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.3.8",
+    "marked": "^15.0.12",
+    "sanitize-html": "^2.19.0"
+  }
+}

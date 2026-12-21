@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用 R、SQLite 和 Power BI 分析巴西电商平台的销售、复购和配送评价。"><title>olist-commerce-bi · 作品集</title><style>:root{color-scheme:light;--ink:#19241d;--muted:#4e5e53;--accent:#145637;--line:#d6ded3;--paper:#f7f8f3;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,Microsoft YaHei,sans-serif}*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.23em}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.shell{width:min(100% - 3rem,68rem);margin-inline:auto}.header,.footer,.section-head,.card-top{justify-content:space-between;align-items:center;gap:1rem;display:flex}.header{border-bottom:1px solid var(--line);min-height:4.5rem}.brand,nav a{color:var(--ink);text-decoration:none}.brand{font-weight:750}.brand span{color:var(--accent)}nav{gap:clamp(.7rem,3vw,2rem);display:flex}.skip{background:#fff;padding:1rem;position:absolute;top:-6rem}.skip:focus{top:.5rem}.hero{justify-content:space-between;align-items:center;gap:2rem;padding:clamp(4rem,10vw,8rem) 0;display:flex}.eyebrow,.card-top{color:var(--accent);font-size:.88rem;font-weight:650}h1,h2,h3,p{margin:0}h1{letter-spacing:-.055em;overflow-wrap:anywhere;font-size:clamp(2.55rem,8vw,6rem);line-height:1.05}h1 span{color:var(--accent)}h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.25}.intro{color:var(--muted);max-width:62ch;margin-top:1.1rem;font-size:1.12rem}.avatar{border-radius:50%;width:clamp(4rem,15vw,9rem);height:auto}.actions{flex-wrap:wrap;align-items:center;gap:1.25rem;margin-top:1.75rem;display:flex}.button{background:var(--accent);color:#fff;border-radius:.35rem;padding:.65rem 1rem;text-decoration:none}.button:hover{background:#103e29}.section{border-top:1px solid var(--line);padding:2rem 0 3rem}.section>p,.section-head{margin-bottom:1rem}.section>h2+p{margin-top:.75rem}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;display:grid}.card{border:1px solid var(--line);min-height:11rem;color:var(--ink);overflow-wrap:anywhere;background:#edf2e9;border-radius:.6rem;padding:1.3rem;text-decoration:none}.card:hover{border-color:var(--accent);background:#e4eee3}.card h3{margin:1.25rem 0 .4rem;font-size:1.25rem}.card p,.footer{color:var(--muted)}.section>.published-app{margin:1rem 0 0}.info{grid-template-columns:2fr 1fr;gap:2rem;display:grid}.tags{flex-wrap:wrap;gap:.45rem;padding:0;list-style:none;display:flex}.tags li{border:1px solid var(--line);border-radius:2rem;padding:.16rem .6rem;font-size:.85rem}.footer{border-top:1px solid var(--line);padding-block:1.4rem;font-size:.9rem}.project-header{padding:3rem 0}.project-header h1{margin-top:1.5rem;font-size:clamp(2.2rem,6vw,4.5rem)}.readme{overflow-wrap:anywhere;max-width:75ch;margin-top:1.5rem}.readme>*+*{margin-top:1rem}.readme img{max-width:100%;height:auto}.readme pre,.readme table{display:block;overflow:auto}.readme pre{background:#e8eee5;border-radius:.4rem;padding:1rem}.readme td,.readme th{border:1px solid var(--line);padding:.4rem .65rem}@media (width<=690px){.grid,.info{grid-template-columns:1fr}.info{gap:0}.hero{align-items:flex-start;gap:1rem}.shell{width:calc(100% - 2rem)}.header{flex-wrap:wrap;padding-block:.8rem}}
+</style></head><body><a class="skip" href="#main">跳到正文</a><header class="shell header"><a class="brand" href="/"><span aria-hidden="true">◈</span> River</a><nav aria-label="主导航"><a href="/#work">作品</a><a href="/#about">关于</a><a href="/#contact">联系</a></nav></header><main id="main" class="shell"><article><header class="project-header"><a href="/#work">← 返回作品</a><h1>olist-commerce-bi</h1><p class="intro">用 R、SQLite 和 Power BI 分析巴西电商平台的销售、复购和配送评价。</p><ul class="tags"><li>Python</li></ul><div class="actions"><a class="button" href="https://github.com/Unaccepted02/olist-commerce-bi">查看源码 ↗</a></div></header><section class="section"><h2>项目文档</h2><div class="readme"><h1>Olist Commerce BI</h1>
+<p><a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/powerbi/Olist%20Commerce.pbix">Download the Power BI report</a> · <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/powerbi/QA.md">Desktop checks and expected results</a></p>
+<p>An order-grain analytics project for Brazilian marketplace sales, observed repeat purchases, and delivery-related customer feedback. It combines R, SQLite, and a three-page interactive Power BI report.</p>
+<p><img src="https://raw.githubusercontent.com/Unaccepted02/olist-commerce-bi/main/docs/powerbi-delivery.png" alt="Olist Power BI delivery page comparing low review rates of 62.42% for late orders and 9.27% for on-time orders" loading="lazy" /></p>
+<p><em>Power BI Desktop · Delivery.</em> Among 95,824 reviewed orders with known delivery timing, the low review rate differed by 53.15 percentage points. Select <strong>Late</strong> in the report to inspect the 3,983 low reviews among 6,381 late orders.</p>
+<details>
+<summary>View the Sales and Repeat buyers pages</summary>
+
+<h3>Sales</h3>
+<p><img src="https://raw.githubusercontent.com/Unaccepted02/olist-commerce-bi/main/docs/powerbi-sales.png" alt="Power BI sales page with 96,478 delivered orders and the monthly item GMV trend" loading="lazy" /></p>
+<p>Select <strong>2018</strong> to see the 52,783 delivered orders purchased from January through August. The snapshot covers only part of that year.</p>
+<h3>Repeat buyers</h3>
+<p><img src="https://raw.githubusercontent.com/Unaccepted02/olist-commerce-bi/main/docs/powerbi-repeat-buyers.png" alt="Power BI repeat buyers page showing 2,801 repeat buyers among 93,358 buyers" loading="lazy" /></p>
+<p>The 3.00% rate describes repeat purchases observed during the available period. Buyers who first purchased near the end had less time to return.</p>
+</details>
+
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Historical finding</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>How much merchandise was sold?</td>
+<td>96,478 delivered orders accounted for BRL 13.22 million in item GMV.</td>
+</tr>
+<tr>
+<td>How many buyers came back?</td>
+<td>2,801 of 93,358 observed buyers placed at least two delivered orders (3.00%).</td>
+</tr>
+<tr>
+<td>How did ratings differ by delivery timing?</td>
+<td>Among orders with a valid review and known timing, 62.42% of late orders received a low rating, compared with 9.27% of on-time orders.</td>
+</tr>
+</tbody></table>
+<p>Start with the delivery segments that contribute the most late orders, then test an intervention with a concurrent comparison group. For retention, calculate an equal-follow-up cohort baseline before testing outreach. <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/docs/business-recommendations.md">Business recommendations</a> · <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/docs/interview-guide.md">Interview walkthrough and technical Q&amp;A</a></p>
+<h2>Reproduce</h2>
+<p>From the repository root, install the R dependencies and run the synthetic integration test.</p>
+<pre><code class="language-sh">Rscript -e 'install.packages(c("DBI", "RSQLite"), repos="https://cloud.r-project.org")'
+Rscript tests/run.R
+</code></pre>
+<p>Extract the Kaggle archive into a local folder and pass that folder to the build. Keep raw data and order-level exports local.</p>
+<pre><code class="language-sh">Rscript R/build.R data/raw data/local-export
+</code></pre>
+<p>R loads five source tables into SQLite, executes the order-grain model, checks counts and amount reconciliation, and exports four CSVs. The SQL queries in <code>sql/</code> can be extended independently. The fixture in <code>tests/run.R</code> is generated from scratch and has no Olist records.</p>
+<h2>Metric definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Delivered orders</td>
+<td>One row per order with delivered status, grouped by purchase date.</td>
+</tr>
+<tr>
+<td>Item GMV (BRL)</td>
+<td>Sum of item prices on delivered orders. Excludes freight.</td>
+</tr>
+<tr>
+<td>Item AOV (BRL)</td>
+<td>Delivered item GMV divided by delivered orders.</td>
+</tr>
+<tr>
+<td>Paid (BRL)</td>
+<td>Sum of payment rows per order, including split payments. Missing payment rows remain blank.</td>
+</tr>
+<tr>
+<td>Observed repeat rate</td>
+<td>Buyers with at least two delivered orders divided by buyers with any delivered order in the selected window. Buyer identity is <code>customer_unique_id</code>. Short windows and end-of-snapshot censoring affect interpretation.</td>
+</tr>
+<tr>
+<td>Late delivery</td>
+<td>Delivered calendar date later than the estimated date. Both dates are required.</td>
+</tr>
+<tr>
+<td>Low review rate</td>
+<td>Latest valid review score of 1 or 2 divided by reviewed orders with known delivery timing, separately by lateness. Latest is selected by answer timestamp, then creation date and review ID. The comparison is observational.</td>
+</tr>
+</tbody></table>
+<p>Items, payments and reviews are reduced separately before joining to orders. Purchase months at the boundaries of the snapshot may be partial.</p>
+<h2>Source and license</h2>
+<p>Olist and collaborators published the anonymized Brazilian E-Commerce Public Dataset under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The pipeline transforms the original tables into order and aggregate metrics. <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Original dataset on Kaggle</a>.</p>
+<h2>Real Olist results</h2>
+<p>The local build reconciled 99,441 source orders. The difference in low-rating rates was 53.15 percentage points (3,983 of 6,381 late orders versus 8,289 of 89,443 on-time orders in the eligible subset). Reviews and delivery timestamps can be missing, and factors such as destination and seller mix can affect the comparison. The repeat rate describes the observed snapshot, where buyers have different follow-up periods.</p>
+<p>The <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/results/">aggregate CSVs</a> and <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/results/preview.html">HTML preview</a> use the real dataset and are shared under CC BY-NC-SA 4.0. Download and open the preview in a browser, or regenerate it from the export.</p>
+<pre><code class="language-sh">Rscript R/preview.R data/local-export results/preview.html
+</code></pre>
+<p>Open the <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/powerbi/Olist%20Commerce.pbip">native Power BI project</a> from a cloned checkout in Power BI Desktop. Its embedded aggregate snapshot supports Sales, Delivery, and Repeat Buyers pages. See the <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/powerbi/README.md">Power BI guide</a> for refresh, interactions, validation, and the optional local order model.</p>
+<h2>Rebuild the web preview</h2>
+<p>The <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/docs/dashboard.html">web dashboard</a> and its <a href="https://github.com/Unaccepted02/olist-commerce-bi/blob/main/docs/dashboard.png">static preview</a> use the same published aggregates. The report images above come directly from Power BI Desktop via PDF export.</p>
+<p>Run <code>python docs/build_dashboard.py</code> from the repository root with Python 3.10 or later. The script reads the published CSV files and writes a self-contained HTML dashboard. Open <code>docs/dashboard.html</code> locally at 1280 × 700 and capture the viewport as <code>docs/dashboard.png</code> after updating the data. Review the date range and annotations when extending the snapshot.</p>
+</div></section></article></main><footer class="shell footer"><span>© 2026 River</span><a href="https://github.com/Unaccepted02">GitHub ↗</a></footer></body></html>
