@@ -1,0 +1,84 @@
+name: Sync and deploy portfolio
+
+on:
+  schedule:
+    - cron: '23 17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-pages.yml'
+      - 'portfolio/**'
+      - 'apps/**'
+      - 'legacy.html'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Sync public GitHub projects
+        working-directory: portfolio
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync
+      - name: Check the published version
+        id: check
+        run: |
+          version="$(git rev-parse HEAD):$(git hash-object --no-filters portfolio/src/github.json)"
+          printf '%s\n' "$version" > "$RUNNER_TEMP/portfolio-version.txt"
+          published="$(curl --fail --silent --show-error --max-time 15 \
+            "https://unaccepted02.github.io/portfolio-version.txt?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")" || published=
+          if [[ "$published" == "$version" ]]; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build portfolio
+        if: steps.check.outputs.changed == 'true'
+        working-directory: portfolio
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci
+          npm run build
+      - name: Include existing site pages
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          cp -r apps legacy.html portfolio/dist/
+          cp "$RUNNER_TEMP/portfolio-version.txt" portfolio/dist/
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.check.outputs.changed == 'true'
+        with:
+          path: portfolio/dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

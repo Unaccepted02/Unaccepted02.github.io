@@ -20,7 +20,8 @@ for (let page = 1; ; page++) {
   if (batch.length < 100) break
 }
 const selected = repositories
-  .filter(repo => !repo.fork && !repo.archived && !repo.private && repo.name.toLowerCase() !== owner.toLowerCase())
+  .filter(repo => !repo.fork && !repo.archived && !repo.private)
+  .filter(repo => ![owner.toLowerCase(), owner.toLowerCase() + '.github.io'].includes(repo.name.toLowerCase()))
   .sort((a, b) => b.stargazers_count - a.stargazers_count || b.pushed_at.localeCompare(a.pushed_at))
   .slice(0, 3)
 const projects = await Promise.all(selected.map(async repo => {

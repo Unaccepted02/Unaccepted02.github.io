@@ -21,4 +21,6 @@ npm run preview
 
 ## 发布到 GitHub Pages
 
-Unaccepted02.github.io 从 main 分支的根目录发布。Astro 源码位于仓库的 portfolio/。重新构建后，将 dist/ 中的文件复制到仓库根目录，并提交源码和构建产物。apps/ 和 legacy.html 分别保留旧站应用与旧首页。
+GitHub Pages 使用 GitHub Actions 发布。工作流每天 17:23 UTC 同步公开仓库，也会在作品集源码或保留的旧站页面变更时触发。也可以在 Actions 手动运行 Sync and deploy portfolio。
+
+工作流把同步后的内容与线上版本比较。有变化时构建 Astro，并把 apps/ 和 legacy.html 一起发布。同步生成的快照随当次构建使用，无需提交回仓库。
