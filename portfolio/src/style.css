@@ -43,7 +43,6 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.25; }
 .card:hover { border-color: var(--accent); background: #e4eee3; }
 .card h3 { margin: 1.25rem 0 .4rem; font-size: 1.25rem; }
 .card p, .footer { color: var(--muted); }
-.section > .published-app { margin: 1rem 0 0; }
 .info { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; }
 .tags li { padding: .16rem .6rem; border: 1px solid var(--line); border-radius: 2rem; font-size: .85rem; }

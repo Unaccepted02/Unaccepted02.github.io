@@ -23,4 +23,4 @@ npm run preview
 
 GitHub Pages 使用 GitHub Actions 发布。工作流每天 17:23 UTC 同步公开仓库，也会在作品集源码或保留的旧站页面变更时触发。也可以在 Actions 手动运行 Sync and deploy portfolio。
 
-工作流把同步后的内容与线上版本比较。有变化时构建 Astro，并把 apps/ 和 legacy.html 一起发布。同步生成的快照随当次构建使用，无需提交回仓库。
+工作流把同步后的内容与线上版本比较。有变化时构建 Astro，并把 legacy.html 一起发布。同步生成的快照随当次构建使用，无需提交回仓库。

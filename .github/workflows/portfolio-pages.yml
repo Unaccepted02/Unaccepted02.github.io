@@ -9,7 +9,6 @@ on:
     paths:
       - '.github/workflows/portfolio-pages.yml'
       - 'portfolio/**'
-      - 'apps/**'
       - 'legacy.html'
 
 permissions:
@@ -60,7 +59,7 @@ jobs:
       - name: Include existing site pages
         if: steps.check.outputs.changed == 'true'
         run: |
-          cp -r apps legacy.html portfolio/dist/
+          cp legacy.html portfolio/dist/
           cp "$RUNNER_TEMP/portfolio-version.txt" portfolio/dist/
       - uses: actions/upload-pages-artifact@v4
         if: steps.check.outputs.changed == 'true'
