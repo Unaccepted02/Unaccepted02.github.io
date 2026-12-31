@@ -1,24 +1,33 @@
 ---
 import { github, name, route } from './data.mjs'
 import './style.css'
-const { title = name + ' · 作品集', description = 'GitHub 项目与个人介绍' } = Astro.props
+const { lang = 'en', path = '' } = Astro.props
+const zh = lang === 'zh'
+const { title = name + (zh ? ' · 作品集' : ' · Portfolio'),
+  description = zh ? 'GitHub 项目与个人介绍' : 'GitHub projects and personal profile' } = Astro.props
+const alternate = route(path, zh ? 'en' : 'zh')
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={zh ? 'zh-CN' : 'en'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <title>{title}</title>
+  <link rel="alternate" hreflang="en" href={new URL(route(path, 'en'), Astro.site)} />
+  <link rel="alternate" hreflang="zh-CN" href={new URL(route(path, 'zh'), Astro.site)} />
 </head>
 <body>
-  <a class="skip" href="#main">跳到正文</a>
+  <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
   <header class="shell header">
-    <a class="brand" href={route()}><span aria-hidden="true">◈</span> {name}</a>
-    <nav aria-label="主导航">
-      <a href={route('#work')}>作品</a>
-      <a href={route('#about')}>关于</a>
-      <a href={route('#contact')}>联系</a>
+    <a class="brand" href={route('', lang)}><span aria-hidden="true">◈</span> {name}</a>
+    <nav aria-label={zh ? '主导航' : 'Main navigation'}>
+      <a href={route('#work', lang)}>{zh ? '作品' : 'Work'}</a>
+      <a href={route('#about', lang)}>{zh ? '关于' : 'About'}</a>
+      <a href={route('#contact', lang)}>{zh ? '联系' : 'Contact'}</a>
+      <a class="locale-switch" href={alternate} lang={zh ? 'en' : 'zh-CN'} hreflang={zh ? 'en' : 'zh-CN'}>
+        {zh ? 'English' : '中文'}
+      </a>
     </nav>
   </header>
   <main id="main" class="shell"><slot /></main>

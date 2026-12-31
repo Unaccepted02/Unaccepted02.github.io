@@ -1,0 +1,10 @@
+---
+import Project from '../../../Project.astro'
+import { projects } from '../../../data.mjs'
+
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { name: project.name }, props: { project } }))
+}
+const { project } = Astro.props
+---
+<Project {project} lang="zh" />
